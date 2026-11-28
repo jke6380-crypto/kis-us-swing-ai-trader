@@ -1,0 +1,45 @@
+name: KIS US Stock (NASDAQ & NYSE) 24/365 Cloud Swing & Scalping 1-Min AI Auto-Trader
+
+on:
+  # [PC 전원 OFF 시에도 미국 정규장(09:30~16:00 EST / UTC 13:30~21:00) 동안 매 1분마다 나스닥·뉴욕 1위 종목 스캔 & 교체매매]
+  schedule:
+    # 09:10 EST (미국 정규장 개장 전 토큰 갱신 및 나스닥·뉴욕 사전 스캔) -> UTC 13:10 / 14:10
+    - cron: '10 13,14 * * 1-5'
+    # 미국 정규장 시간대(UTC 13:30 ~ 21:00, 서머타임 및 동절기 모두 커버) 매 10분마다 실행 (내부에서 8분간 1분 주기 루프 연속 수행)
+    - cron: '0,10,20,30,40,50 13,14,15,16,17,18,19,20,21 * * 1-5'
+  workflow_dispatch:
+
+concurrency:
+  group: kis-us-swing-autotrader
+  cancel-in-progress: false
+
+jobs:
+  us-swing-auto-trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          pip install -q -r requirements.txt
+
+      - name: Execute KIS US Stock Cloud Swing Cycle (--once)
+        env:
+          TZ: America/New_York
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+          KIS_BASE_URL: ${{ secrets.KIS_BASE_URL }}
+          KIS_CANO: ${{ secrets.KIS_CANO }}
+          KIS_ACNT_PRDT_CD: ${{ secrets.KIS_ACNT_PRDT_CD }}
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: |
+          python cloud_runner.py --once
