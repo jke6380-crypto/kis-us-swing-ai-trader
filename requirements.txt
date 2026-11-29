@@ -6,5 +6,4 @@ websockets>=12.0
 schedule>=1.2.0
 streamlit>=1.32.0
 plotly>=5.18.0
-pykrx>=1.0.45
 pynacl>=1.5.0
