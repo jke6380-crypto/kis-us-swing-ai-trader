@@ -22,6 +22,8 @@ DEPLOY_FILES = [
     "swing_analyzer.py",
     "supreme_principle_agent.py",
     "supreme_principles.json",
+    "agent_state.json",
+    "top_candidates_cache.json",
     "auto_trader.py",
     "cloud_runner.py",
     "scheduler_setup.py",
