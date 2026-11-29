@@ -1,0 +1,166 @@
+{
+  "enabled": true,
+  "dry_run": false,
+  "adaptive_regime_mode": true,
+  "allow_loss_stop_sell": true,
+  "initial_principal": 1000.0,
+  "total_budget": 385.81,
+  "max_positions": 3,
+  "max_price_per_share": 122.17,
+  "min_market_cap": 2000000000,
+  "min_swing_score": 80.0,
+  "stop_loss_pct": -1.5,
+  "max_allowed_loss_floor_pct": -2.0,
+  "breakeven_trigger_pct": 1.1,
+  "take_profit_1_pct": 2.2,
+  "take_profit_2_pct": 5.0,
+  "full_uptrend_min_tp_pct": 4.2,
+  "trailing_stop_pct": -0.9,
+  "rotation_loss_limit_pct": 2.0,
+  "check_interval_sec": 15,
+  "sell_guard_interval_sec": 5,
+  "scanner_interval_sec": 60,
+  "schedule_start_time": "22:00",
+  "schedule_end_time": "06:05",
+  "positions_meta": {},
+  "last_run_at": "2026-11-29 09:52:18",
+  "last_status_msg": "[🇺🇸프리마켓 🔭미국장 시황 예측 & 스캔 완료 (ETF 장초반 매수순위 제외)] 5단계: 🔥 나스닥 초강세장 (STRONG BULL) | [미국증시·프리마켓 종합] 🇺🇸나스닥 +2.31%(24,129.5) · S&P500 +1.60%(7,297.5) · 💾반도체(SOX) +4.69% · 🌅Mag7프리마켓 +2.11% · 환율 1,337.5원/$ ➔ 나스닥 상승·강세 우위(+2.28%) | 🎯최선호 섹터: [반도체·AI하드웨어, 휴머노이드·로봇·전기차·모빌리티, 빅테크·AI클라우드·플랫폼] | KIS 자동 로그인 완료 (토큰 만료: 2026-11-29 17:59:30) | 80점+ 미국 개별주 0종목 장전 | Top 3: ",
+  "multi_agent_status": {
+    "scanner_agent": {
+      "pipeline_rank": 3,
+      "status": "ACTIVE",
+      "last_scan_at": "09:52:19",
+      "total_universe_analyzed": 596,
+      "count_80plus": 55,
+      "top1": "트레이드 데스크(99.5점)",
+      "msg": "[3순위 실행 · NASDAQ·NYSE 시총 $2B+(596개) 100% 전수분석] 80점+ 55종목 장전 (거래량Top50 내 80점+: 7개 · 1위 트레이드 데스크(99.5점))",
+      "sub_agents": {
+        "Sub-Agent 3-1 (NASDAQ·NYSE·1X ETF 수집)": "NASDAQ·NYSE 시총 $2B+ 우량주 & 비레버리지 1X ETF(8종) 총 596개 수집",
+        "Sub-Agent 3-2 (거래량 Top50 유동성)": "미국장 거래대금·거래량 Top 50 최우선 편입 (Top50 내 80점+ 주도주 7종목)",
+        "Sub-Agent 3-3 (기관·스마트머니·SEC)": "월가 기관·스마트머니 매집 우수 229종목 & EPS·PER·어닝 모멘텀 정밀 채점"
+      }
+    },
+    "scalping_agent": {
+      "pipeline_rank": 5,
+      "status": "ACTIVE",
+      "last_scan_at": "09:52:19",
+      "detected_count": 28,
+      "dupont_count": 28,
+      "fakeout_blocked_count": 113,
+      "top_pick": "트레이드 데스크(🇫🇷듀퐁+7점·매수압력100%)",
+      "msg": "[5순위 실행 · 🇫🇷듀퐁스탠다드 최우선] 박스권·중간선 돌파 & 내부매수압력 스캘핑 28종목 (🇫🇷듀퐁 진성돌파 28개 · 가짜돌파 차단 113개 · 1위 트레이드 데스크(🇫🇷듀퐁+7점·매수압력100%))",
+      "sub_agents": {
+        "Sub-Agent 5-1 (🇫🇷듀퐁 박스권·중간선·VWAP)": "박스권 지지·저항 및 정중앙 '중간선(Medium Line)' 돌파 · 가짜돌파(Fakeout) 판독 & 1분봉 VWAP 안착 감시",
+        "Sub-Agent 5-2 (🇫🇷듀퐁 내부 매수압력·장악형)": "캔들 겉모습 착시 배제 · 내부 실제 매수압력(62%+) & 상승장악형 거래량 폭발 28종목 포착 (트레이드 데스크(🇫🇷듀퐁+7점·매수압력100%))",
+        "Sub-Agent 5-3 (🇫🇷듀퐁 가짜돌파·윗꼬리 차단)": "박스권 저항선 가짜돌파(Fakeout 113종목) · 윗꼬리 매도세 · 음봉 추격매수 사전 차단"
+      }
+    },
+    "sell_agent": {
+      "status": "READY",
+      "last_check_at": "-",
+      "monitored_count": 0,
+      "msg": "미국 시황 5단계 연동 듀퐁손절(-1.5%/-2%이하금지) / 전량익절(+3.0%~+10.0%) 초고속 감시 대기"
+    },
+    "buy_agent": {
+      "status": "READY",
+      "last_action_at": "-",
+      "open_slots": 3,
+      "msg": "USD 예수금 연동($1,500↓3종목·$3,500↓4종목·$10,000↓6종목) 분할 & 시황 5단계 매 1분 교체매매 대기"
+    },
+    "pipeline_order": [
+      "1. 🛡️ 무손실 이익잠금·리스크 방어 본부 AI (SellRiskGuardianAgent)",
+      "2. 🌍 미국 글로벌 시황·주도섹터·1X ETF 본부 AI (NewsTrendCatalystAgent)",
+      "3. 🔭 1분 NASDAQ·NYSE 전종목·Top50 유동성 발굴 본부 AI (AlphaScannerAgent)",
+      "4. 🌋 바닥 대량거래·세력매집·추세 본부 AI (BottomVolumeBreakoutAgent)",
+      "5. ⚡ 🇫🇷듀퐁 스탠다드 1분/5분봉 스캘핑 본부 AI (UltraScalpingMomentumAgent)",
+      "6. 🔄 스캘핑 교체매수 및 무손실 매도 본부 AI (SmartBuyRotationAgent)",
+      "7. 📊 계좌수익률·일별 수익실현율·매매로그 감사 본부 AI (AccountPerformanceAuditAgent)"
+    ],
+    "news_trend_agent": {
+      "pipeline_rank": 2,
+      "status": "ACTIVE",
+      "last_scan_at": "09:52:19",
+      "catalyst_count": 289,
+      "top_pick": "트레이드 데스크(+12.0점·사이버보안·양자·AI소프트웨어)",
+      "msg": "[2순위 실행] 미국 시황·주도섹터 289종목 & 1X ETF(인버스 0·섹터 0개) 선제 가점 (트레이드 데스크(+12.0점·사이버보안·양자·AI소프트웨어))",
+      "sub_agents": {
+        "Sub-Agent 2-1 (NASDAQ·SOX·프리마켓)": "미국 나스닥·S&P500·필라델피아반도체·Mag7 프리마켓 ➔ 당일 미국장 5단계 시황 & 최선호 섹터 예측 완료",
+        "Sub-Agent 2-2 (미국 1X 인버스·섹터 ETF)": "레버리지(2X/3X) 차단 · 1X 인버스(0개) & 주도섹터 1X ETF(0개) 시황가점 부여",
+        "Sub-Agent 2-3 (실시간 어닝·AI카탈리스트)": "어닝서프라이즈·가이던스상향·AI신기술 호재 289종목 포착 (트레이드 데스크(+12.0점·사이버보안·양자·AI소프트웨어))"
+      }
+    },
+    "bottom_breakout_agent": {
+      "pipeline_rank": 4,
+      "status": "ACTIVE",
+      "last_scan_at": "09:52:19",
+      "detected_count": 23,
+      "top_pick": "익스팬드 에너지(+6점)",
+      "msg": "[4순위 실행] 바닥권 대량거래 폭발(기관 기준봉) 23종목 · 스마트머니 매집 우수 10종목 포착 (익스팬드 에너지(+6점))",
+      "sub_agents": {
+        "Sub-Agent 4-1 (스마트머니 OBV·CMF)": "폭등 전 매집(OBV 다이버전스·CMF·매집봉 Dry-Up) 우수 10종목 선별",
+        "Sub-Agent 4-2 (바닥 기준봉·고점차단)": "52주 바닥권 거래량 폭발 23종목 가점(+14점) & 기상승 고점과열 감점(-8점)",
+        "Sub-Agent 4-3 (돈치안·미너비니 VCP)": "돈치안 20일 돌파 & 미너비니 SEPA/VCP 추세 통과 145종목 검증"
+      }
+    }
+  },
+  "last_kis_balance_snapshot": {
+    "configured": true,
+    "deposit": 389.17,
+    "orderable_cash": 9.47,
+    "has_margin_debt": false,
+    "d0_deposit": 389.17,
+    "d2_deposit": 9.47,
+    "total_eval": 385.81,
+    "settled_net_asset": 385.81,
+    "ctrp_stock_eval_amount": 12715.0,
+    "ctrp_stock_purchase_amount": 377.33,
+    "ctrp_stock_profit_loss": -2.49,
+    "holdings_eval_amount": 374.84,
+    "total_purchase_amount": 377.33,
+    "total_profit_loss": -2.49,
+    "total_profit_rate": -0.66,
+    "fx_rate": 1337.5,
+    "holdings": [
+      {
+        "ticker": "NVDA",
+        "name": "엔비디아",
+        "excg_cd": "NASD",
+        "qty": 1,
+        "ord_psbl_qty": 1,
+        "avg_price": 153.4,
+        "current_price": 150.49,
+        "eval_amount": 150.49,
+        "profit_loss": -2.91,
+        "profit_rate": -1.9
+      },
+      {
+        "ticker": "TRI",
+        "name": "톰슨 로이터",
+        "excg_cd": "NASD",
+        "qty": 1,
+        "ord_psbl_qty": 1,
+        "avg_price": 111.52,
+        "current_price": 111.72,
+        "eval_amount": 111.72,
+        "profit_loss": 0.2,
+        "profit_rate": 0.18
+      },
+      {
+        "ticker": "UPS",
+        "name": "UPS",
+        "excg_cd": "NYSE",
+        "qty": 1,
+        "ord_psbl_qty": 1,
+        "avg_price": 112.41,
+        "current_price": 112.63,
+        "eval_amount": 112.63,
+        "profit_loss": 0.22,
+        "profit_rate": 0.2
+      }
+    ],
+    "snapshot_date": "2026-11-29",
+    "updated_at": "2026-11-29 09:42:29"
+  },
+  "intraday_scan_count_today": 0,
+  "intraday_macro_count_today": 0
+}
