@@ -138,9 +138,28 @@ def load_agent_state() -> dict:
         return dict(DEFAULT_AGENT_CONFIG)
 
 
+def _json_safe_default(obj):
+    if hasattr(obj, "to_dict") and hasattr(obj, "columns"):
+        return None
+    if isinstance(obj, set):
+        return list(obj)
+    if hasattr(obj, "item"):
+        try:
+            return obj.item()
+        except Exception:
+            pass
+    return str(obj)
+
+
 def save_agent_state(state: dict) -> None:
+    pos_meta = state.get("positions_meta")
+    if isinstance(pos_meta, dict):
+        for _tk, _m in pos_meta.items():
+            if isinstance(_m, dict) and isinstance(_m.get("cached_live_eval"), dict):
+                _m["cached_live_eval"].pop("ohlcv_df", None)
+                _m["cached_live_eval"].pop("df_min", None)
     with open(AGENT_STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(state, f, ensure_ascii=False, indent=2)
+        json.dump(state, f, ensure_ascii=False, indent=2, default=_json_safe_default)
 
 
 def _extract_pnl_from_log_entry(entry: dict) -> tuple[float, float]:
@@ -1363,7 +1382,11 @@ class SellRiskGuardianAgent:
             live_dupont_eval: dict = meta.get("cached_live_eval") or {}
             if self.analyzer is not None and (time.time() - float(meta.get("cached_live_eval_ts", 0.0)) >= 20.0 or not live_dupont_eval):
                 try:
-                    live_dupont_eval = self.analyzer.analyze_by_query(tk) or {}
+                    raw_live_eval = self.analyzer.analyze_by_query(tk) or {}
+                    live_dupont_eval = {
+                        k: v for k, v in raw_live_eval.items()
+                        if k not in ("ohlcv_df", "df_min") and not hasattr(v, "columns")
+                    }
                     meta["cached_live_eval"] = live_dupont_eval
                     meta["cached_live_eval_ts"] = time.time()
                 except Exception:
